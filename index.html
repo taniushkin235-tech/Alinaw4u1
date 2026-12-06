@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Alina — Homework: Personal Pronouns &amp; Verb To Be</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --wine: #5C1E2E;
+    --wine-dark: #3F121E;
+    --wine-soft: rgba(92, 30, 46, 0.08);
+    --gold: #B8873A;
+    --gold-soft: rgba(184, 135, 58, 0.14);
+    --bg: #F3E8E2;
+    --card: #FDF9F6;
+    --ink: #2B1A1F;
+    --muted: #6C535A;
+    --border: #E3CFC5;
+    --green: #3D6B52;
+    --green-soft: rgba(61, 107, 82, 0.12);
+    --red: #9B2E22;
+    --red-soft: rgba(155, 46, 34, 0.12);
+    --shadow: 0 10px 28px rgba(92, 30, 46, 0.08);
+    --radius: 18px;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.55;
+    min-height: 100vh;
+  }
+
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 20px 16px 52px;
+  }
+
+  .header-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    display: inline-block;
+    background: var(--wine);
+    color: #FDF9F6;
+    font-family: 'Lora', serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Lora', serif;
+    color: var(--wine);
+    margin-top: 0;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+    margin-bottom: 4px;
+  }
+
+  .lead {
+    color: var(--muted);
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
+  .score-box {
+    background: var(--gold-soft);
+    border: 1px solid rgba(184, 135, 58, 0.45);
+    color: var(--wine);
+    font-weight: 800;
+    font-size: 1rem;
+    padding: 10px 16px;
+    border-radius: 14px;
+  }
+
+  .ex-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+
+  .ex-tag {
+    display: inline-block;
+    background: var(--wine-soft);
+    color: var(--wine);
+    font-weight: 800;
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 9px;
+    border-radius: 7px;
+    margin-bottom: 8px;
+  }
+
+  .btn {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    border: 1px solid var(--border);
+    background: #FFFFFF;
+    color: var(--ink);
+    padding: 8px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+
+  .btn:hover {
+    border-color: var(--wine);
+    background: var(--wine-soft);
+  }
+
+  .btn-primary {
+    background: var(--wine);
+    color: #FDF9F6;
+    border-color: var(--wine);
+  }
+
+  .btn-primary:hover {
+    background: var(--wine-dark);
+    border-color: var(--wine-dark);
+  }
+
+  .btn-gold {
+    background: var(--gold);
+    color: #FFFFFF;
+    border-color: var(--gold);
+  }
+
+  .item-row {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+
+  .opts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .opt-btn {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 0.88rem;
+    padding: 7px 13px;
+    border-radius: 9px;
+    cursor: pointer;
+  }
+
+  .opt-btn:hover {
+    border-color: var(--gold);
+  }
+
+  .opt-btn.picked {
+    background: var(--wine);
+    color: #FDF9F6;
+    border-color: var(--wine);
+  }
+
+  .opt-btn.right-ans {
+    background: var(--green-soft);
+    color: var(--green);
+    border-color: var(--green);
+  }
+
+  .opt-btn.wrong-ans {
+    background: var(--red-soft);
+    color: var(--red);
+    border-color: var(--red);
+  }
+
+  .ans-input {
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    padding: 7px 11px;
+    border-radius: 9px;
+    border: 1.5px solid var(--border);
+    min-width: 140px;
+    color: var(--ink);
+  }
+
+  .fb {
+    margin-top: 6px;
+    font-size: 0.86rem;
+    font-weight: 700;
+  }
+
+  .fb.ok { color: var(--green); }
+  .fb.err { color: var(--red); }
+
+  .submit-card {
+    background: var(--card);
+    border: 1.5px solid var(--gold);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+  }
+
+  .status-box {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    font-weight: 700;
+    display: none;
+  }
+
+  .status-box.ok {
+    display: block;
+    background: var(--green-soft);
+    color: var(--green);
+    border: 1px solid var(--green);
+  }
+
+  .status-box.err {
+    display: block;
+    background: var(--red-soft);
+    color: var(--red);
+    border: 1px solid var(--red);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header-card">
+    <div>
+      <span class="badge">ALINA · HOMEWORK 1</span>
+      <h1>Personal Pronouns &amp; Verb "To Be"</h1>
+      <p class="lead">Beginner practice: tap 🔊 to hear words and sentences, complete all exercises, and send your answers.</p>
+    </div>
+    <div class="score-box">⭐ Score: <span id="hwScore">0</span> / <span id="hwMax">15</span></div>
+  </div>
+
+  <!-- Exercise 1: Pronouns Multiple Choice -->
+  <div class="ex-card">
+    <span class="ex-tag">Exercise 1 · Choose the Pronoun (5 pts)</span>
+    <h2>1. Who or what is it?</h2>
+    <p class="lead">Pick the right pronoun for each sentence.</p>
+
+    <div class="item-row">
+      <div><strong>1.1</strong> Emma is a girl. ________ is eleven.</div>
+      <div class="opts" data-ex="ex1_1">
+        <button class="opt-btn" onclick="chooseEx1(this, 'ex1_1', 'She', 'She')">She</button>
+        <button class="opt-btn" onclick="chooseEx1(this, 'ex1_1', 'He', 'She')">He</button>
+        <button class="opt-btn" onclick="chooseEx1(this, 'ex1_1', 'We', 'She')">We</button>
+      </div>
+      <div id="fb_ex1_1" class="fb"></div>
+    </div>
+
+    <div class="item-row">
+      <div><strong>1.2</strong> Leo is a boy. ________ is in London.</div>
+      <div class="opts" data-ex="ex1_2">
+        <button class="opt-btn" onclick="chooseEx1(this, 'ex1_2', 'It', 'He')">It</button>
+        <button class="opt-btn" onclick="chooseEx1(this, 'ex1_2', 'He', 'He')">He</button>
+        <button class="opt-btn" onclick="chooseEx1(this, 'ex1_2', 'They', 'He')">They</button>
+      </div>
+      <div id="fb_ex1_2" class="fb"></div>
+    </div>
+
+    <div class="item-row">
+      <div><strong>1.3</strong> Look at the dog! ________ is cute.</div>
+      <div class="opts" data-ex="ex1_3">
+        <button class="opt-btn" onclick="chooseEx1(this, 'ex1_3', 'It', 'It')">It</button>
+        <button class="opt-btn" onclick="chooseEx1(this, 'ex1_3', 'I', 'It')">I</button>
+        <button class="opt-btn" onclick="chooseEx1(this, 'ex1_3', 'She', 'It')">She</button>
+      </div>
+      <div id="fb_ex1_3" class="fb"></div>
+    </div>
+
+    <div class="item-row">
+      <div><strong>1.4</strong> Emma and I are friends. ________ are happy.</div>
+      <div class="opts" data-ex="ex1_4">
+        <button class="opt-btn" onclick="chooseEx1(this, 'ex1_4', 'We', 'We')">We</button>
+        <button class="opt-btn" onclick="chooseEx1(this, 'ex1_4', 'He', 'We')">He</button>
+        <button class="opt-btn" onclick="chooseEx1(this, 'ex1_4', 'It', 'We')">It</button>
+      </div>
+      <div id="fb_ex1_4" class="fb"></div>
+    </div>
+
+    <div class="item-row">
+      <div><strong>1.5</strong> Emma and Leo are in the park. ________ are ready.</div>
+      <div class="opts" data-ex="ex1_5">
+        <button class="opt-btn" onclick="chooseEx1(this, 'ex1_5', 'She', 'They')">She</button>
+        <button class="opt-btn" onclick="chooseEx1(this, 'ex1_5', 'They', 'They')">They</button>
+        <button class="opt-btn" onclick="chooseEx1(this, 'ex1_5', 'I', 'They')">I</button>
+      </div>
+      <div id="fb_ex1_5" class="fb"></div>
+    </div>
+  </div>
+
+  <!-- Exercise 2: Type Am / Is / Are -->
+  <div class="ex-card">
+    <span class="ex-tag">Exercise 2 · Type Am, Is, or Are (5 pts)</span>
+    <h2>2. Complete with To Be</h2>
+    <p class="lead">Type <strong>am</strong>, <strong>is</strong>, or <strong>are</strong>.</p>
+
+    <div class="item-row">
+      <div><strong>2.1</strong> I <input id="in2_1" class="ans-input" placeholder="am / is / are" oninput="recordInput('ex2_1', this.value, 'am')" /> Alina. <button class="btn" onclick="speakEn('I am Alina.')">🔊</button></div>
+      <div id="fb_ex2_1" class="fb"></div>
+    </div>
+
+    <div class="item-row">
+      <div><strong>2.2</strong> She <input id="in2_2" class="ans-input" placeholder="am / is / are" oninput="recordInput('ex2_2', this.value, 'is')" /> my friend. <button class="btn" onclick="speakEn('She is my friend.')">🔊</button></div>
+      <div id="fb_ex2_2" class="fb"></div>
+    </div>
+
+    <div class="item-row">
+      <div><strong>2.3</strong> This bag <input id="in2_3" class="ans-input" placeholder="am / is / are" oninput="recordInput('ex2_3', this.value, 'is')" /> new. <button class="btn" onclick="speakEn('This bag is new.')">🔊</button></div>
+      <div id="fb_ex2_3" class="fb"></div>
+    </div>
+
+    <div class="item-row">
+      <div><strong>2.4</strong> We <input id="in2_4" class="ans-input" placeholder="am / is / are" oninput="recordInput('ex2_4', this.value, 'are')" /> in London. <button class="btn" onclick="speakEn('We are in London.')">🔊</button></div>
+      <div id="fb_ex2_4" class="fb"></div>
+    </div>
+
+    <div class="item-row">
+      <div><strong>2.5</strong> They <input id="in2_5" class="ans-input" placeholder="am / is / are" oninput="recordInput('ex2_5', this.value, 'are')" /> happy. <button class="btn" onclick="speakEn('They are happy.')">🔊</button></div>
+      <div id="fb_ex2_5" class="fb"></div>
+    </div>
+  </div>
+
+  <!-- Exercise 3: Write Short Sentences About Yourself -->
+  <div class="ex-card">
+    <span class="ex-tag">Exercise 3 · About You (5 pts)</span>
+    <h2>3. Write Short Sentences</h2>
+    <p class="lead">Write short answers using <strong>I am</strong>, <strong>He/She is</strong>, or <strong>We are</strong>.</p>
+
+    <div class="item-row">
+      <div><label for="w3_1"><strong>3.1</strong> Who are you? (Start with: <em>I am ...</em>)</label></div>
+      <input id="w3_1" class="ans-input" style="width:100%; margin-top:6px;" placeholder="e.g. I am Alina." oninput="recordWrite('ex3_1', this.value)" />
+    </div>
+
+    <div class="item-row">
+      <div><label for="w3_2"><strong>3.2</strong> How are you today? (Start with: <em>I am ...</em>)</label></div>
+      <input id="w3_2" class="ans-input" style="width:100%; margin-top:6px;" placeholder="e.g. I am happy." oninput="recordWrite('ex3_2', this.value)" />
+    </div>
+
+    <div class="item-row">
+      <div><label for="w3_3"><strong>3.3</strong> Tell about a friend (Start with: <em>He is ...</em> or <em>She is ...</em>)</label></div>
+      <input id="w3_3" class="ans-input" style="width:100%; margin-top:6px;" placeholder="e.g. She is Kate." oninput="recordWrite('ex3_3', this.value)" />
+    </div>
+
+    <div class="item-row">
+      <div><label for="w3_4"><strong>3.4</strong> Tell about a bag or book (Start with: <em>It is ...</em>)</label></div>
+      <input id="w3_4" class="ans-input" style="width:100%; margin-top:6px;" placeholder="e.g. It is new." oninput="recordWrite('ex3_4', this.value)" />
+    </div>
+
+    <div class="item-row">
+      <div><label for="w3_5"><strong>3.5</strong> Tell about you and a friend (Start with: <em>We are ...</em>)</label></div>
+      <input id="w3_5" class="ans-input" style="width:100%; margin-top:6px;" placeholder="e.g. We are friends." oninput="recordWrite('ex3_5', this.value)" />
+    </div>
+  </div>
+
+  <!-- Mood & Submit to Formspree -->
+  <div class="submit-card">
+    <span class="ex-tag">Send Homework</span>
+    <h2>Mood &amp; Submit</h2>
+    <p class="lead">Choose how you felt doing this homework, then click Send Homework.</p>
+
+    <div class="opts" style="margin-bottom:16px;">
+      <button type="button" class="opt-btn" onclick="setMood(this, '😊 Easy and fun')">😊 Easy and fun</button>
+      <button type="button" class="opt-btn" onclick="setMood(this, '🙂 Good practice')">🙂 Good practice</button>
+      <button type="button" class="opt-btn" onclick="setMood(this, '💪 A little tricky, tried my best')">💪 A little tricky, tried my best</button>
+    </div>
+
+    <button id="sendBtn" type="button" class="btn btn-primary" style="padding:12px 22px; font-size:1rem;" onclick="submitHomework()">📤 Send Homework</button>
+    <div id="statusBox" class="status-box"></div>
+  </div>
+</div>
+
+<script>
+  const FORMSPREE_ENDPOINT = "https://formspree.io/f/xqpqnvkk";
+
+  const state = {
+    ex1: {},
+    ex2: {},
+    ex3: {},
+    mood: "Not selected"
+  };
+
+  function pickNaturalEnglishVoice() {
+    if (!("speechSynthesis" in window)) return null;
+    const voices = window.speechSynthesis.getVoices() || [];
+    const enVoices = voices.filter(v => /^(en|en[-_])/i.test(v.lang || "") && !/russ|ru[-_]/i.test((v.name || "") + " " + (v.lang || "")));
+    if (!enVoices.length) return null;
+    const preferred = [
+      "Google UK English Female",
+      "Google US English",
+      "Microsoft Aria",
+      "Microsoft Jenny",
+      "Microsoft Libby",
+      "Microsoft Sonia",
+      "Microsoft Emma",
+      "Microsoft Ava",
+      "Samantha",
+      "Karen",
+      "Daniel",
+      "Serena",
+      "Moira",
+      "Tessa",
+      "Martha"
+    ];
+    for (const n of preferred) {
+      const found = enVoices.find(v => (v.name || "").includes(n));
+      if (found) return found;
+    }
+    return enVoices[0];
+  }
+
+  function speakEn(txt) {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(txt);
+    const v = pickNaturalEnglishVoice();
+    if (v) {
+      u.voice = v;
+      u.lang = v.lang;
+    } else {
+      u.lang = "en-US";
+    }
+    u.rate = 0.92;
+    u.pitch = 1.03;
+    window.speechSynthesis.speak(u);
+  }
+
+  function recomputeScore() {
+    let s = 0;
+    for (const k of Object.keys(state.ex1)) {
+      if (state.ex1[k].correct) s += 1;
+    }
+    for (const k of Object.keys(state.ex2)) {
+      if (state.ex2[k].correct) s += 1;
+    }
+    for (const k of Object.keys(state.ex3)) {
+      if ((state.ex3[k] || "").trim().length >= 3) s += 1;
+    }
+    document.getElementById("hwScore").textContent = s;
+    return s;
+  }
+
+  function chooseEx1(btn, key, picked, expected) {
+    const row = btn.parentElement;
+    row.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("picked", "right-ans", "wrong-ans"));
+    btn.classList.add("picked");
+    const isOk = picked === expected;
+    const fb = document.getElementById("fb_" + key);
+    if (isOk) {
+      btn.classList.add("right-ans");
+      fb.textContent = "✔ Great! " + expected + " is right.";
+      fb.className = "fb ok";
+    } else {
+      btn.classList.add("wrong-ans");
+      fb.textContent = "✖ Try again! Hint: " + expected;
+      fb.className = "fb err";
+    }
+    state.ex1[key] = { answer: picked, expected: expected, correct: isOk };
+    speakEn(picked);
+    recomputeScore();
+  }
+
+  function recordInput(key, rawVal, expected) {
+    const val = (rawVal || "").trim().toLowerCase();
+    const isOk = val === expected;
+    const fb = document.getElementById("fb_" + key);
+    if (!val) {
+      fb.textContent = "";
+      fb.className = "fb";
+    } else if (isOk) {
+      fb.textContent = "✔ Good job! (" + expected + ")";
+      fb.className = "fb ok";
+    } else {
+      fb.textContent = "✖ Check spelling: am, is, or are.";
+      fb.className = "fb err";
+    }
+    state.ex2[key] = { answer: val, expected: expected, correct: isOk };
+    recomputeScore();
+  }
+
+  function recordWrite(key, val) {
+    state.ex3[key] = (val || "").trim();
+    recomputeScore();
+  }
+
+  function setMood(btn, label) {
+    btn.parentElement.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("picked"));
+    btn.classList.add("picked");
+    state.mood = label;
+  }
+
+  function buildBreakdownText() {
+    const lines = [];
+    lines.push("--- Exercise 1: Pronouns ---");
+    for (let i = 1; i <= 5; i++) {
+      const k = "ex1_" + i;
+      const item = state.ex1[k];
+      lines.push(`${k}: answer="${item ? item.answer : ""}" | expected="${item ? item.expected : ""}" | correct=${item ? item.correct : false}`);
+    }
+    lines.push("--- Exercise 2: To Be (am/is/are) ---");
+    for (let i = 1; i <= 5; i++) {
+      const k = "ex2_" + i;
+      const item = state.ex2[k];
+      lines.push(`${k}: answer="${item ? item.answer : ""}" | expected="${item ? item.expected : ""}" | correct=${item ? item.correct : false}`);
+    }
+    lines.push("--- Exercise 3: Short Sentences ---");
+    for (let i = 1; i <= 5; i++) {
+      const k = "ex3_" + i;
+      lines.push(`${k}: "${state.ex3[k] || ""}"`);
+    }
+    return lines.join("\n");
+  }
+
+  async function submitHomework() {
+    const finalScore = recomputeScore();
+    const breakdown = buildBreakdownText();
+    const statusEl = document.getElementById("statusBox");
+    const btn = document.getElementById("sendBtn");
+
+    btn.disabled = true;
+    btn.textContent = "Sending...";
+
+    const payload = {
+      student: "Alina",
+      homework: "Lesson 1 — Personal Pronouns & Verb To Be",
+      score: `${finalScore} / 15`,
+      mood: state.mood,
+      exercise_1_pronouns: JSON.stringify(state.ex1),
+      exercise_2_to_be: JSON.stringify(state.ex2),
+      exercise_3_sentences: JSON.stringify(state.ex3),
+      detailed_breakdown: breakdown
+    };
+
+    try {
+      const res = await fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(payload)
+      });
+
+      if (res.ok) {
+        statusEl.textContent = `✔ Homework sent! Score: ${finalScore} / 15 · Mood: ${state.mood}`;
+        statusEl.className = "status-box ok";
+      } else {
+        statusEl.textContent = "✖ Could not send automatically. Please check your internet connection and try again.";
+        statusEl.className = "status-box err";
+      }
+    } catch (err) {
+      statusEl.textContent = "✖ Network error while sending homework. Please try again.";
+      statusEl.className = "status-box err";
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "📤 Send Homework";
+    }
+  }
+
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.onvoiceschanged = () => pickNaturalEnglishVoice();
+  }
+</script>
+</body>
+</html>
